@@ -3,8 +3,14 @@
 import type { FC } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Menu } from "lucide-react";
 import { NAV_LINKS, SERVICES, TESTIMONIALS } from "../model/home-model";
 import { useContactFormViewModel } from "../view-model/home-view-model";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Textarea } from "@/components/ui/textarea";
 
 const FADE_IN = {
   hidden: { opacity: 0, y: 16 },
@@ -49,12 +55,45 @@ export const HomeView: FC = () => {
               </a>
             ))}
           </nav>
-          <a
-            href="#contact"
-            className="rounded-full bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sky-700"
-          >
-            Book Appointment
-          </a>
+          <div className="flex items-center gap-2">
+            <Button asChild className="hidden rounded-full px-5 md:inline-flex">
+              <a href="#contact">Book Appointment</a>
+            </Button>
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="md:hidden"
+                  aria-label="Open navigation menu"
+                >
+                  <Menu />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-full sm:max-w-sm">
+                <SheetHeader>
+                  <SheetTitle>Navigate</SheetTitle>
+                </SheetHeader>
+                <div className="mt-6 flex flex-col gap-4">
+                  {NAV_LINKS.map((link) => (
+                    <SheetClose asChild key={link.id}>
+                      <a
+                        href={`#${link.id}`}
+                        className="text-base font-medium text-slate-700 transition-colors hover:text-sky-700"
+                      >
+                        {link.label}
+                      </a>
+                    </SheetClose>
+                  ))}
+                  <SheetClose asChild>
+                    <Button asChild className="mt-2 w-full rounded-full">
+                      <a href="#contact">Book Appointment</a>
+                    </Button>
+                  </SheetClose>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </header>
 
@@ -83,18 +122,12 @@ export const HomeView: FC = () => {
               on your wellbeing.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#contact"
-                className="rounded-full bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sky-700"
-              >
-                Book Appointment
-              </a>
-              <a
-                href="#about"
-                className="text-sm font-semibold text-sky-700 underline-offset-4 hover:underline"
-              >
-                Meet the doctor
-              </a>
+              <Button asChild className="rounded-full px-5">
+                <a href="#contact">Book Appointment</a>
+              </Button>
+              <Button asChild variant="link" className="px-0 text-sky-700">
+                <a href="#about">Meet the doctor</a>
+              </Button>
               <span className="text-xs text-slate-500">
                 Same‑week appointments • In‑clinic &amp; video consults
               </span>
@@ -167,12 +200,9 @@ export const HomeView: FC = () => {
                 Secure teleconsults when you cannot visit in person.
               </li>
             </ul>
-            <button
-              type="button"
-              className="mt-2 inline-flex items-center justify-center rounded-full border border-sky-600 bg-white px-4 py-2 text-sm font-semibold text-sky-700 shadow-sm transition-colors hover:bg-sky-50"
-            >
+            <Button variant="outline" className="mt-2 rounded-full border-sky-600 text-sky-700">
               Talk Now
-            </button>
+            </Button>
           </motion.div>
 
           <motion.div
@@ -355,17 +385,16 @@ export const HomeView: FC = () => {
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label
+                <Label
                   htmlFor="name"
-                  className="text-xs font-medium uppercase tracking-wide text-slate-700"
+                  className="text-xs font-semibold uppercase tracking-wide text-slate-700"
                 >
                   Full name
-                </label>
-                <input
+                </Label>
+                <Input
                   id="name"
                   type="text"
                   {...form.register("name")}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none ring-sky-100 transition-shadow focus:ring-2"
                 />
                 {form.formState.errors.name && (
                   <p className="text-xs text-red-500">
@@ -374,17 +403,16 @@ export const HomeView: FC = () => {
                 )}
               </div>
               <div className="space-y-1.5">
-                <label
+                <Label
                   htmlFor="email"
-                  className="text-xs font-medium uppercase tracking-wide text-slate-700"
+                  className="text-xs font-semibold uppercase tracking-wide text-slate-700"
                 >
                   Email
-                </label>
-                <input
+                </Label>
+                <Input
                   id="email"
                   type="email"
                   {...form.register("email")}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none ring-sky-100 transition-shadow focus:ring-2"
                 />
                 {form.formState.errors.email && (
                   <p className="text-xs text-red-500">
@@ -395,17 +423,16 @@ export const HomeView: FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label
+              <Label
                 htmlFor="phone"
-                className="text-xs font-medium uppercase tracking-wide text-slate-700"
+                className="text-xs font-semibold uppercase tracking-wide text-slate-700"
               >
                 Phone (optional)
-              </label>
-              <input
+              </Label>
+              <Input
                 id="phone"
                 type="tel"
                 {...form.register("phone")}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none ring-sky-100 transition-shadow focus:ring-2"
               />
               {form.formState.errors.phone && (
                 <p className="text-xs text-red-500">
@@ -415,17 +442,16 @@ export const HomeView: FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label
+              <Label
                 htmlFor="message"
-                className="text-xs font-medium uppercase tracking-wide text-slate-700"
+                className="text-xs font-semibold uppercase tracking-wide text-slate-700"
               >
                 How can we help?
-              </label>
-              <textarea
+              </Label>
+              <Textarea
                 id="message"
                 rows={4}
                 {...form.register("message")}
-                className="w-full resize-none rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none ring-sky-100 transition-shadow focus:ring-2"
               />
               {form.formState.errors.message && (
                 <p className="text-xs text-red-500">
@@ -443,13 +469,13 @@ export const HomeView: FC = () => {
               </p>
             )}
 
-            <button
+            <Button
               type="submit"
               disabled={state.isSubmitting}
-              className="inline-flex w-full items-center justify-center rounded-full bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-sky-300 md:w-auto"
+              className="w-full rounded-full md:w-auto"
             >
               {state.isSubmitting ? "Sending..." : "Submit request"}
-            </button>
+            </Button>
           </motion.form>
         </section>
       </main>
@@ -466,4 +492,3 @@ export const HomeView: FC = () => {
     </div>
   );
 };
-
